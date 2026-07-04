@@ -1,0 +1,1030 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BIJAK SIBER - Berfikir Sebelum Klik</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        :root {
+            --primary: #007BFF;
+            --secondary: #28A745;
+            --accent: #FFC107;
+            --bg-color: #F0F4F8;
+            --text-dark: #333333;
+            --text-light: #FFFFFF;
+            --card-bg: rgba(255, 255, 255, 0.95);
+            --border-radius: 16px;
+            --shadow: 0 8px 32px 0 rgba(31, 38, 135, 0.1);
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-dark);
+            line-height: 1.8;
+            overflow-x: hidden;
+        }
+
+        .container { width: 90%; max-width: 1100px; margin: 0 auto; padding: 2rem 0; }
+        .text-center { text-align: center; }
+        .text-left { text-align: left; }
+        .mt-1 { margin-top: 1rem; }
+        .mt-2 { margin-top: 2rem; }
+        .mt-3 { margin-top: 3rem; }
+        .mb-1 { margin-bottom: 1rem; }
+        .mb-2 { margin-bottom: 2rem; }
+        .w-50 { width: 50%; }
+        .w-100 { width: 100%; }
+        .mx-auto { margin-left: auto; margin-right: auto; }
+        .float-right { float: right; }
+        .hidden { display: none !important; }
+
+        .flex-row { display: flex; gap: 2rem; flex-wrap: wrap; }
+        .flex-1 { flex: 1; min-width: 300px; }
+        .flex-center { display: flex; justify-content: center; align-items: center; gap: 1rem; }
+
+        .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+        .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
+        .grid-span-2 { grid-column: span 2; }
+        .grid-container { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1rem; }
+
+        h1, h2, h3 { color: var(--primary); margin-bottom: 1rem; }
+
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            border: 1px solid rgba(255, 255, 255, 0.4);
+            transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-3px); box-shadow: 0 12px 40px 0 rgba(31, 38, 135, 0.15); }
+
+        .card-blue { border-top: 5px solid var(--primary); }
+        .card-green { border-top: 5px solid var(--secondary); }
+        .card-orange { border-top: 5px solid #fd7e14; }
+        .card-purple { border-top: 5px solid #6f42c1; }
+        .bg-light { background: #ffffff; }
+        .bg-accent { background: rgba(255, 193, 7, 0.15); }
+
+        .btn {
+            display: inline-block;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 50px;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: 'Poppins', sans-serif;
+            transition: var(--transition);
+            text-align: center;
+            text-decoration: none;
+        }
+        .btn-primary { background: var(--primary); color: var(--text-light); }
+        .btn-primary:hover { background: #0056b3; }
+        .btn-secondary { background: var(--secondary); color: var(--text-light); }
+        .btn-secondary:hover { background: #1e7e34; }
+        .btn-outline { background: transparent; border: 2px solid var(--primary); color: var(--primary); }
+        .btn-outline:hover { background: var(--primary); color: var(--text-light); }
+        .btn-large { padding: 1rem 2rem; font-size: 1.1rem; }
+        .btn-small { padding: 0.5rem 1rem; font-size: 0.85rem; }
+
+        .quiz-option-btn {
+            display: block;
+            width: 100%;
+            text-align: left;
+            padding: 1rem;
+            margin-bottom: 0.8rem;
+            border: 2px solid #ced4da;
+            border-radius: 12px;
+            background: #fff;
+            color: #333;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+        .quiz-option-btn:hover {
+            border-color: var(--primary);
+            background: #e3f2fd;
+        }
+        .quiz-option-btn.selected {
+            background: var(--primary);
+            color: #fff;
+            border-color: var(--primary);
+            font-weight: 600;
+        }
+
+        .glass-nav {
+            position: fixed;
+            top: 0; width: 100%;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+        }
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0.8rem 5%;
+        }
+        .nav-logo { display: flex; align-items: center; gap: 0.5rem; font-weight: 700; color: var(--primary); font-size: 1.2rem; cursor: pointer; }
+        .nav-links { display: flex; list-style: none; gap: 1.5rem; }
+        .nav-links a { text-decoration: none; color: var(--text-dark); font-weight: 600; transition: var(--transition); }
+        .nav-links a:hover, .nav-links a.active { color: var(--primary); }
+        .nav-status { font-weight: bold; color: var(--accent); background: #333; padding: 0.3rem 1rem; border-radius: 20px;}
+
+        .global-progress { width: 100%; height: 4px; background: #e9ecef; }
+        .progress-bar-container { width: 80%; max-width: 400px; height: 10px; background: #e9ecef; border-radius: 5px; margin: 0 auto; overflow: hidden; }
+        .progress-fill { height: 100%; background: var(--secondary); transition: width 0.5s ease; }
+
+        .mascot-dialogue {
+            background: #e3f2fd; border-left: 5px solid var(--primary);
+            padding: 1.2rem; border-radius: 0 12px 12px 0;
+            font-style: italic; margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+        .mascot-dialogue-img {
+            width: 50px;
+            height: 50px;
+            flex-shrink: 0;
+        }
+        
+        .character-img { height: 130px; object-fit: contain; }
+
+        .input-group { margin-bottom: 1rem; text-align: left; }
+        .input-group label { display: block; margin-bottom: 0.5rem; font-weight: 600; }
+        .input-group input, .input-group textarea, .form-control {
+            width: 100%; padding: 0.75rem; border: 1px solid #ced4da;
+            border-radius: 8px; font-family: 'Poppins', sans-serif;
+            background: #fdfdfd;
+        }
+        .feedback-box { padding: 1rem; border-radius: 8px; font-weight: bold; margin-top: 1rem;}
+        .feedback-success { background: #d4edda; color: #155724; border: 1px solid #c3e6cb; }
+        .feedback-error { background: #f8d7da; color: #721c24; border: 1px solid #f5c6cb; }
+
+        .spa-section { display: none; padding-top: 80px; min-height: 100vh; }
+        .active-section { display: block; }
+
+        .logo-large { width: 130px; }
+        .logo-small { width: 35px; }
+        .round-img { width: 150px; height: 150px; border-radius: 50%; object-fit: cover; border: 4px solid var(--primary); margin: 0 auto; display: block; }
+        .icon-circle { width: 60px; height: 60px; background: var(--primary); color: white; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 1rem; font-weight: bold; font-size: 1.2rem; }
+
+        .certificate-box { border: 8px solid var(--accent); padding: 3rem; border-radius: 16px; background-color: #fff; box-shadow: var(--shadow); }
+        .cert-input { border: none; border-bottom: 2px solid var(--text-dark); font-size: 1.5rem; font-weight: bold; text-align: center; outline: none; background: transparent; width: 70%; margin: 1rem 0; font-family: 'Poppins', serif;}
+        .badges-display img { width: 50px; margin: 0 0.5rem; filter: grayscale(100%); opacity: 0.3; transition: var(--transition); }
+        .badges-display img.unlocked { filter: grayscale(0%); opacity: 1; transform: scale(1.1); }
+
+        footer { background: var(--primary); color: var(--text-light); padding: 2rem 0; margin-top: 2rem; }
+
+        /* Animasi Baru untuk Perisai */
+        @keyframes pulse-shield {
+            0% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(0, 123, 255, 0.4)); }
+            50% { transform: scale(1.08); filter: drop-shadow(0 0 15px rgba(0, 123, 255, 0.8)); }
+            100% { transform: scale(1); filter: drop-shadow(0 0 5px rgba(0, 123, 255, 0.4)); }
+        }
+        .animated-shield { animation: pulse-shield 2s infinite ease-in-out; }
+
+        @media screen and (max-width: 992px) {
+            .grid-4 { grid-template-columns: repeat(2, 1fr); }
+            .grid-3 { grid-template-columns: 1fr; }
+        }
+
+        @media screen and (max-width: 768px) {
+            .nav-links { display: none; }
+            .flex-row { flex-direction: column; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .grid-span-2 { grid-column: span 1; }
+            .w-50 { width: 95%; }
+            .cert-input { width: 90%; }
+            .certificate-box { padding: 1.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="active-section">
+        <div class="loading-content text-center" style="padding-top: 15vh;">
+            <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" alt="Logo" class="logo-large mb-1">
+            <h1>BIJAK SIBER</h1>
+            <p>Berfikir Sebelum Klik</p>
+            <div class="progress-bar-container mt-2">
+                <div id="loading-progress" class="progress-fill" style="width: 0%;"></div>
+            </div>
+            <p class="mt-1">👨‍🚀 Sistem sedang bersedia...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav id="main-nav" class="hidden glass-nav">
+        <div class="nav-container">
+            <div class="nav-logo" onclick="appNav.navigateTo('homepage')">
+                <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" alt="Logo" class="logo-small">
+                <span>BIJAK SIBER</span>
+            </div>
+            <ul class="nav-links">
+                <li><a href="#" data-target="homepage" class="active">Utama</a></li>
+                <li><a href="#" data-target="pengenalan">Pengenalan</a></li>
+                <li><a href="#" data-target="modul-menu">Modul</a></li>
+                <li><a href="#" data-target="cabaran-menu">Cabaran</a></li>
+                <li><a href="#" data-target="uji-minda">Kuiz</a></li>
+                <li><a href="#" data-target="profil">Profil</a></li>
+            </ul>
+            <div class="nav-status">
+                <span id="user-points">Mata: 0</span>
+            </div>
+        </div>
+        <div class="global-progress">
+            <div id="learning-progress" class="progress-fill" style="width: 0%;"></div>
+        </div>
+    </nav>
+
+    <!-- Main Content Application -->
+    <main id="app-content" class="hidden">
+
+        <!-- 1. Homepage -->
+        <section id="homepage" class="spa-section active-section">
+            <div class="container text-center">
+                <div class="hero-characters flex-center mb-1">
+                    <!-- Imej Aina -->
+                    <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>👧</text></svg>" alt="Aina" class="character-img">
+                    <!-- Imej Bijak -->
+                    <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2280%22>🛡️</text></svg>" alt="Maskot Bijak" class="character-img">
+                </div>
+                <h1>Selamat Datang ke BIJAK SIBER</h1>
+                <p class="subtitle mb-2">Berfikir Sebelum Klik</p>
+                
+                <div class="card bg-light mb-2">
+                    <p>Selamat datang ke BIJAK SIBER! Dalam laman web ini, anda akan melangkah ke dunia siber yang mencabar. Anda akan mempelajari cara menggunakan internet dengan selamat menggunakan empat alat kemahiran berfikir dalam mata pelajaran Bahasa Melayu.</p>
+                </div>
+
+                <div class="mascot-dialogue text-left">
+                    <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" class="mascot-dialogue-img" alt="Bijak">
+                    <p><strong>Bijak:</strong> "Hai kawan-kawan! Saya Bijak, pelindung siber anda. Hari ini kita ada misi penting: membantu kawan kita, Aina, supaya tidak ditipu di internet. Kamu akan belajar teknik berfikir seperti seorang penyiasat profesional!"</p>
+                </div>
+
+                <button type="button" class="btn btn-primary btn-large mt-1" onclick="appNav.navigateTo('pengenalan')">🚀 Mulakan Misi</button>
+
+                <div class="mt-3">
+                    <h2>Objektif Pembelajaran</h2>
+                    <div class="grid-container mt-1">
+                        <div class="card text-center">✔ Mengenali asas keselamatan siber.</div>
+                        <div class="card text-center">✔ Menggunakan 5W1H (Penyiasat).</div>
+                        <div class="card text-center">✔ Menggunakan PAL (Penganalisis).</div>
+                        <div class="card text-center">✔ Menggunakan PMI (Penilai).</div>
+                        <div class="card text-center">✔ Menggunakan SMB (Pendaki).</div>
+                        <div class="card text-center">✔ Mengaplikasikan 4 kemahiran bahasa.</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. Pengenalan Keselamatan Siber -->
+        <section id="pengenalan" class="spa-section">
+            <div class="container">
+                <h1 class="text-center">Pengenalan Keselamatan Siber</h1>
+                
+                <div class="flex-row mt-2">
+                    <!-- Bahagian Penerangan Kiri -->
+                    <div class="card flex-1">
+                        <h2>Apakah itu Keselamatan Siber?</h2>
+                        <p>Keselamatan siber bermaksud langkah-langkah perlindungan dan amalan berjaga-jaga yang kita ambil untuk melindungi maklumat peribadi, peranti pintar (seperti telefon dan komputer riba), serta data kita daripada ancaman di internet. Sama seperti kita mengunci pintu rumah untuk mengelakkan pencuri, keselamatan siber adalah 'kunci digital' kita ketika melayari web.</p>
+                        <p class="mt-1">Di era digital masa kini, kita seronok menggunakan internet untuk belajar, bermain permainan video, dan berbual dengan rakan-rakan. Namun, tahukah anda terdapat bahaya yang menanti? Individu tidak bertanggungjawab seperti penggodam (hacker), penipu (scammer), dan pembuli siber sentiasa mencari peluang untuk mencuri maklumat peribadi atau menipu wang kita.</p>
+                        <p class="mt-1">Oleh sebab itu, kita perlu melengkapkan diri dengan perisai ilmu. Kita mesti berfikir panjang dan membuat keputusan yang bijak sebelum menekan sebarang pautan (link) misteri, memuat turun perisian yang tidak dikenali, atau berkongsi butiran peribadi di media sosial.</p>
+                    </div>
+                    
+                    <!-- Bahagian Infografik Kanan -->
+                    <div class="card flex-1 text-center" style="display: flex; flex-direction: column; justify-content: center; align-items: center; background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%); border: 2px dashed var(--primary);">
+                        <h3 style="color: var(--primary); margin-bottom: 0;">Tahukah Anda? 💡</h3>
+                        
+                        <div class="animated-shield" style="margin: 1.5rem 0;">
+                            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" width="130" height="130">
+                                <path d="M50 5 L10 20 L10 50 C10 75 30 90 50 95 C70 90 90 75 90 50 L90 20 Z" fill="#007BFF"/>
+                                <path d="M50 15 L20 27 L20 50 C20 68 35 80 50 85 C65 80 80 68 80 50 L80 27 Z" fill="#4dabf7"/>
+                                <text x="50" y="58" font-size="35" text-anchor="middle" fill="white">🔒</text>
+                            </svg>
+                        </div>
+                        
+                        <p style="font-size: 1.1rem; font-weight: 700; color: #155724; background: #d4edda; padding: 10px 20px; border-radius: 50px;">
+                            Jejak Digital Kekal Selamanya!
+                        </p>
+                        <p style="font-size: 0.95rem; margin-top: 1rem; color: #333; padding: 0 1rem;">Setiap komen, gambar, dan carian yang anda buat di internet akan meninggalkan kesan yang dipanggil <strong>Jejak Digital</strong>. Jadilah pengguna yang bijak. Perisai utama anda adalah <strong>MINDA</strong> anda sendiri!</p>
+                    </div>
+                </div>
+
+                <h2 class="mt-3 text-center">Mengapa Keselamatan Siber Amat Penting?</h2>
+                <div class="grid-4 mt-1">
+                    <div class="card text-center"><strong>Melindungi Privasi:</strong> Maklumat peribadi tidak jatuh ke tangan orang jahat.</div>
+                    <div class="card text-center"><strong>Mengelakkan Penipuan:</strong> Menyelamatkan diri daripada kerugian wang akibat ditipu.</div>
+                    <div class="card text-center"><strong>Kesejahteraan Emosi:</strong> Mengelakkan diri daripada menjadi mangsa buli siber.</div>
+                    <div class="card text-center"><strong>Kewarganegaraan Digital:</strong> Menjadi pengguna internet yang bertanggungjawab.</div>
+                </div>
+
+                <div class="mascot-dialogue mt-3">
+                    <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" class="mascot-dialogue-img" alt="Bijak">
+                    <div>
+                        <p><strong>Bijak:</strong> "Hebat! Sekarang kamu sudah tahu mengapa keselamatan siber sangat penting. Internet ibarat sebuah bandar besar, ada tempat yang selamat dan ada yang bahaya. Seterusnya mari kita kaji empat alat kemahiran berfikir untuk melatih otak kita menjadi tajam!"</p>
+                        <button type="button" class="btn btn-primary mt-1" onclick="appNav.navigateTo('modul-menu');">Teruskan ke Alat Berfikir ➔</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. Modul Menu -->
+        <section id="modul-menu" class="spa-section">
+            <div class="container text-center">
+                <h1>Kenali 4 Alat Berfikir</h1>
+                <p>Pilih modul di bawah satu demi satu untuk mempelajari senjata rahsia kita.</p>
+                
+                <div class="grid-4 mt-2">
+                    <div class="card card-blue">
+                        <div class="icon-circle">5W</div>
+                        <h3>5W1H</h3>
+                        <p>Teknik Menyoal Ala Penyiasat.</p>
+                        <button type="button" class="btn btn-primary mt-1" onclick="appNav.navigateTo('modul-5w1h')">Buka Modul</button>
+                    </div>
+                    <div class="card card-green">
+                        <div class="icon-circle">PAL</div>
+                        <h3>PAL</h3>
+                        <p>Kaji Punca, Akibat & Langkah.</p>
+                        <button type="button" class="btn btn-primary mt-1" onclick="appNav.navigateTo('modul-pal')">Buka Modul</button>
+                    </div>
+                    <div class="card card-orange">
+                        <div class="icon-circle">PMI</div>
+                        <h3>PMI</h3>
+                        <p>Nilaikan Plus, Minus, Interesting.</p>
+                        <button type="button" class="btn btn-primary mt-1" onclick="appNav.navigateTo('modul-pmi')">Buka Modul</button>
+                    </div>
+                    <div class="card card-purple">
+                        <div class="icon-circle">SMB</div>
+                        <h3>SMB</h3>
+                        <p>Pendakian Taksonomi Bloom.</p>
+                        <button type="button" class="btn btn-primary mt-1" onclick="appNav.navigateTo('modul-smb')">Buka Modul</button>
+                    </div>
+                </div>
+                
+                <button type="button" class="btn btn-secondary mt-3" onclick="appNav.navigateTo('cabaran-menu')">Siap Membaca Semuanya? Mari Teruskan Ke Misi Cabaran!</button>
+            </div>
+        </section>
+
+        <!-- Modul 1: 5W1H -->
+        <section id="modul-5w1h" class="spa-section">
+            <div class="container">
+                <button type="button" class="btn btn-small btn-outline mb-2" onclick="appNav.navigateTo('modul-menu')">⬅ Kembali ke Menu Modul</button>
+                <div class="card">
+                    <h1>Modul 5W1H (Alat Penyiasat)</h1>
+                    <h3>Objektif Modul</h3>
+                    <p>Melatih murid mengenal pasti kebenaran sesuatu maklumat dengan menanyakan soalan berstruktur sebelum mempercayainya.</p>
+                    
+                    <hr class="mb-2 mt-2">
+                    <h3>Apakah alat ini dan bagaimana cara menggunakannya?</h3>
+                    <p>5W1H adalah singkatan kata tanya dalam Bahasa Inggeris (What, Who, Where, When, Why, How). Dalam Bahasa Melayu, ia diterjemahkan kepada soalan penyiasatan yang sangat berkuasa ketika berhadapan pautan amaran atau mesej hadiah palsu:</p>
+                    
+                    <ul style="margin-left: 2rem; margin-top: 1rem; line-height: 1.8;">
+                        <li><strong>Apa (What)</strong> yang ditawarkan atau diminta? Adakah ia hadiah yang tidak logik, atau ugutan supaya kita cepat bertindak?</li>
+                        <li><strong>Siapa (Who)</strong> yang menghantarnya? Adakah nama pengirim sah atau menggunakan nombor pelik yang tidak berdaftar di dalam kenalan (contacts) kita?</li>
+                        <li><strong>Di mana (Where)</strong> pautan tersebut akan membawa kita? Pastikan alamat pautan (URL) bermula dengan https:// dan ejaannya betul.</li>
+                        <li><strong>Bila (When)</strong> maklumat ini ditularkan? Kebanyakan penipuan menggesa kita untuk bertindak "SEKARANG JUGA".</li>
+                        <li><strong>Mengapa (Why)</strong> saya yang dipilih? Mengapa mereka memberikan hadiah sedangkan saya tidak pernah masuk apa-apa peraduan?</li>
+                        <li><strong>Bagaimana (How)</strong> saya patut respon? Tindakan yang paling tepat ialah abaikan, sekat pengirim, dan laporkan kepada orang dewasa.</li>
+                    </ul>
+                    
+                    <div class="mascot-dialogue mt-2">
+                        <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" class="mascot-dialogue-img" alt="Bijak">
+                        <p><strong>Bijak:</strong> "Bagus! Kamu telah menamatkan penerangan 5W1H. Latih otak kamu untuk menyoal semua perkara yang meragukan di internet!"</p>
+                    </div>
+                    <button type="button" class="btn btn-primary mt-1" onclick="appProgress.completeModule('5w1h'); appNav.navigateTo('modul-menu');">Tanda Selesai & Kembali</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modul 2: PAL -->
+        <section id="modul-pal" class="spa-section">
+            <div class="container">
+                <button type="button" class="btn btn-small btn-outline mb-2" onclick="appNav.navigateTo('modul-menu')">⬅ Kembali ke Menu Modul</button>
+                <div class="card">
+                    <h1>Modul PAL (Alat Penganalisis)</h1>
+                    <h3>Objektif Modul</h3>
+                    <p>Melatih murid mengkaji perkaitan antara sebab sesuatu berlaku dan kesan perbuatan siber, serta cara merangka penyelesaiannya.</p>
+                    
+                    <hr class="mb-2 mt-2">
+                    <h3>Membedah Alat PAL</h3>
+                    <p>PAL ialah singkatan untuk <strong>Punca, Akibat, dan Langkah</strong>. Alat ini sesuai digunakan apabila sesuatu situasi berisiko telah berlaku, atau apabila kita cuba menasihati rakan yang melakukan kesilapan siber.</p>
+                    
+                    <div style="background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-top: 1rem;">
+                        <h4>Punca (Sebab Utama)</h4>
+                        <p>Mengapa sesuatu situasi buruk terjadi? Contohnya, jika akaun permainan video digodam, puncanya mungkin kerana memuat turun aplikasi '*cheat*' atau memberikan kata laluan secara rela hati kepada kenalan di atas talian untuk naik level.</p>
+                        
+                        <h4 class="mt-1">Akibat (Kesan Negatif)</h4>
+                        <p>Apa yang terjadi selepas itu? Akibat buruknya ialah rakan itu kehilangan akses kepada akaun yang telah dimainkan bertahun-tahun, atau lebih malang lagi, penggodam tersebut menghantar mesej penipuan kepada senarai kawan-kawan yang lain menyamar sebagai dirinya.</p>
+                        
+                        <h4 class="mt-1">Langkah (Penyelesaian)</h4>
+                        <p>Bagaimana mahu memperbaiki keadaan? Langkah penyelesaian haruslah rasional seperti segera membuat laporan kepada pihak penyedia platform (Report Hacked Account), memaklumkan rakan-rakan melalui medium lain supaya jangan percaya mesej dari akaun lamanya, dan seterusnya mula menggunakan Kata Laluan Dwifaktor (2FA) untuk keselamatan baharu.</p>
+                    </div>
+
+                    <div class="mascot-dialogue mt-2">
+                        <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" class="mascot-dialogue-img" alt="Bijak">
+                        <p><strong>Bijak:</strong> "Mantap! Kamu sudah faham cara menganalisis masalah siber. Tiada masalah yang tiada jalannya jika kita tahu Punca, Akibat, dan Langkah penyelesaian!"</p>
+                    </div>
+                    <button type="button" class="btn btn-primary mt-1" onclick="appProgress.completeModule('pal'); appNav.navigateTo('modul-menu');">Tanda Selesai & Kembali</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modul 3: PMI -->
+        <section id="modul-pmi" class="spa-section">
+            <div class="container">
+                <button type="button" class="btn btn-small btn-outline mb-2" onclick="appNav.navigateTo('modul-menu')">⬅ Kembali ke Menu Modul</button>
+                <div class="card">
+                    <h1>Modul PMI (Alat Penilai)</h1>
+                    <h3>Objektif Modul</h3>
+                    <p>Membantu murid menimbang tara kebaikan dan keburukan sebelum membuat keputusan emosi di dalam dunia maya (seperti memuat naik status atau gambar).</p>
+
+                    <hr class="mb-2 mt-2">
+                    <h3>Bagaimana PMI Boleh Menyelamatkan Anda?</h3>
+                    <p>Ciptaan Dr. Edward de Bono ini, <strong>Plus (Kebaikan), Minus (Keburukan), dan Interesting (Sisi Menarik/Alternatif)</strong> adalah pagar utama sebelum tangan kita menekan butang 'KONGSI' (Share) atau 'HANTAR' (Send).</p>
+                    
+                    <ul style="margin-left: 2rem; margin-top: 1rem; line-height: 1.8;">
+                        <li><strong>Plus (Kelebihan):</strong> Fikirkan jika ada sebarang manfaat. Contohnya, jika anda memuat naik video rakan terjatuh tersandung batu, kebaikannya mungkin cuma sekadar bahan ketawa sementara. Adakah ia cukup berbaloi?</li>
+                        <li><strong>Minus (Kekurangan):</strong> Fikirkan risiko bahaya. Rakan anda mungkin akan berasa sangat malu, murung, dan maruah dirinya tercalar apabila ia mula menjadi 'viral'. Ramai orang yang tidak dikenali akan mengejeknya, dan ini merupakan suatu perbuatan Buli Siber yang salah di sisi undang-undang.</li>
+                        <li><strong>Interesting (Menarik):</strong> Apakah perkara lain yang lebih bernilai untuk dilakukan berbanding tindakan ini? Perkara menariknya ialah anda tidak merakamnya, sebaliknya menyimpan telefon, dan bergegas membantu rakan anda bangun. Itu mencerminkan persahabatan yang jauh lebih baik.</li>
+                    </ul>
+
+                    <div class="mascot-dialogue mt-2">
+                        <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" class="mascot-dialogue-img" alt="Bijak">
+                        <p><strong>Bijak:</strong> "Penilaian yang matang! Bertimbang rasa di alam siber sangat penting kerana apa yang kita muat naik, ia akan kekal selamanya di internet (Jejak Digital)."</p>
+                    </div>
+                    <button type="button" class="btn btn-primary mt-2" onclick="appProgress.completeModule('pmi'); appNav.navigateTo('modul-menu');">Tanda Selesai & Kembali</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Modul 4: SMB -->
+        <section id="modul-smb" class="spa-section">
+            <div class="container">
+                <button type="button" class="btn btn-small btn-outline mb-2" onclick="appNav.navigateTo('modul-menu')">⬅ Kembali ke Menu Modul</button>
+                <div class="card">
+                    <h1>Modul SMB (Alat Pendaki Bloom)</h1>
+                    <h3>Objektif Modul</h3>
+                    <p>Membantu murid menaakul, memproses situasi kritikal secara mendalam, dan menyelesaikan ancaman keselamatan tahap kompleks.</p>
+
+                    <hr class="mb-2 mt-2">
+                    <h3>Mari Mendaki 6 Aras Taksonomi Bloom</h3>
+                    <p>Pernahkah anda berada dalam dilema di mana ancaman kelihatan terlalu samar? Di sinilah kita menggunakan kemahiran minda aras tinggi, mendaki perlahan-lahan dari memori ke aras mencipta jawapan:</p>
+
+                    <div class="grid-2 mt-2">
+                        <div class="card bg-light" style="padding: 1.5rem;">
+                            <h4 style="color: #6f42c1;">1. Mengingat</h4>
+                            <p style="font-size: 0.9rem;">Cuba ingat semula nasihat guru atau ibu bapa tentang tidak melayan nombor asing. Memori ini adalah benteng pertama anda.</p>
+                        </div>
+                        <div class="card bg-light" style="padding: 1.5rem;">
+                            <h4 style="color: #6f42c1;">2. Memahami</h4>
+                            <p style="font-size: 0.9rem;">Fahami mengapa maklumat peribadi sangat berharga dan bagaimana scammer menggunakan helah panik untuk menipu orang ramai.</p>
+                        </div>
+                        <div class="card bg-light" style="padding: 1.5rem;">
+                            <h4 style="color: #6f42c1;">3. Mengaplikasi</h4>
+                            <p style="font-size: 0.9rem;">Praktikkan ilmu yang ada. Tekan 'block', padam mesej tersebut, dan jangan balas mesej penipuan berkenaan.</p>
+                        </div>
+                        <div class="card bg-light" style="padding: 1.5rem;">
+                            <h4 style="color: #6f42c1;">4. Menganalisis</h4>
+                            <p style="font-size: 0.9rem;">Cerakin dan periksa taktik yang digunakan. Semak alamat pengirim dan ejaan tatabahasa yang teruk di dalam mesej tersebut.</p>
+                        </div>
+                        <div class="card bg-light" style="padding: 1.5rem;">
+                            <h4 style="color: #6f42c1;">5. Menilai</h4>
+                            <p style="font-size: 0.9rem;">Nilai kesan jangka panjang. Jika tidak dihentikan, adakah kawan lain mungkin terkena nasib yang sama sekiranya peranti anda sendiri digodam?</p>
+                        </div>
+                        <div class="card bg-light" style="padding: 1.5rem;">
+                            <h4 style="color: #6f42c1;">6. Mencipta</h4>
+                            <p style="font-size: 0.9rem;">Pada aras tertinggi, anda mampu membina sesuatu yang baharu, contohnya membina poster amaran ringkas untuk memberi amaran kepada ahli keluarga di grup WhatsApp.</p>
+                        </div>
+                    </div>
+
+                    <div class="mascot-dialogue mt-2">
+                        <img src="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🛡️</text></svg>" class="mascot-dialogue-img" alt="Bijak">
+                        <p><strong>Bijak:</strong> "Pencapaian yang menakjubkan! Otak kamu kini bersedia untuk sebarang kemungkinan serangan siber. Jangan biarkan penggodam masuk perangkap mereka."</p>
+                    </div>
+                    <button type="button" class="btn btn-primary mt-2" onclick="appProgress.completeModule('smb'); appNav.navigateTo('modul-menu');">Tanda Selesai & Kembali</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Menu Cabaran -->
+        <section id="cabaran-menu" class="spa-section">
+            <div class="container text-center">
+                <h1>Misi Agen Bijak Siber</h1>
+                <p>Ujian sebenar telah bermula. Gunakan ilmu yang telah dipelajari untuk membantu Aina menyelesaikan isu sibernya!</p>
+                <div class="grid-4 mt-2">
+                    <button type="button" class="btn btn-outline" onclick="appNav.navigateTo('cabaran-1')">Cabaran 1 (5W1H)</button>
+                    <button type="button" class="btn btn-outline" onclick="appNav.navigateTo('cabaran-2')">Cabaran 2 (PAL)</button>
+                    <button type="button" class="btn btn-outline" onclick="appNav.navigateTo('cabaran-3')">Cabaran 3 (PMI)</button>
+                    <button type="button" class="btn btn-outline" onclick="appNav.navigateTo('cabaran-4')">Cabaran 4 (SMB)</button>
+                </div>
+                <button type="button" class="btn btn-secondary mt-3" onclick="appNav.navigateTo('uji-minda')">Selesai Semua Misi? Terus ke Uji Minda</button>
+            </div>
+        </section>
+
+        <!-- Cabaran 1: 5W1H -->
+        <section id="cabaran-1" class="spa-section">
+            <div class="container">
+                <h1 class="text-center">Cabaran 1: Menggunakan 5W1H</h1>
+                <div class="card mb-2 bg-light text-center">
+                    <p><strong>Situasi:</strong> Aina menerima satu mesej SMS secara mengejut: <em>"Tahniah! Anda memenangi telefon pintar terbaharu. Sila klik pautan ini sekarang: http://tipu.com/menang"</em></p>
+                </div>
+                <div class="grid-2">
+                    <div class="input-group">
+                        <label>Apa (yang sedang ditawarkan / berlaku)?</label>
+                        <input type="text" id="ans-apa" placeholder="Tulis jawapan anda di sini...">
+                    </div>
+                    <div class="input-group">
+                        <label>Siapa (yang menghantar mesej ini)?</label>
+                        <input type="text" id="ans-siapa" placeholder="Tulis jawapan anda di sini...">
+                    </div>
+                    <div class="input-group">
+                        <label>Di mana (Aina mendapat arahan klik ini)?</label>
+                        <input type="text" id="ans-dimana" placeholder="Tulis jawapan anda di sini...">
+                    </div>
+                    <div class="input-group">
+                        <label>Bila (Aina perlu bertindak berjaga-jaga)?</label>
+                        <input type="text" id="ans-bila" placeholder="Tulis jawapan anda di sini...">
+                    </div>
+                    <div class="input-group">
+                        <label>Mengapa (mesej ini nampak sangat berbahaya)?</label>
+                        <input type="text" id="ans-mengapa" placeholder="Tulis jawapan anda di sini...">
+                    </div>
+                    <div class="input-group">
+                        <label>Bagaimana (cara terbaik Aina perlu respon)?</label>
+                        <input type="text" id="ans-bagaimana" placeholder="Tulis jawapan anda di sini...">
+                    </div>
+                    <div class="grid-span-2 text-center mt-1">
+                        <button type="button" class="btn btn-primary" onclick="appContent.check5W1H()">Sahkan & Hantar Siasatan</button>
+                    </div>
+                </div>
+                <div id="feedback-5w1h" class="feedback-box hidden text-center"></div>
+            </div>
+        </section>
+
+        <!-- Cabaran 2: PAL -->
+        <section id="cabaran-2" class="spa-section">
+            <div class="container">
+                <h1 class="text-center">Cabaran 2: Menggunakan PAL</h1>
+                <div class="card mb-2 bg-light text-center">
+                    <p><strong>Situasi:</strong> Kerana malas berfikir, Aina sentiasa menggunakan kata laluan '123456' yang sama bagi semua akaun media sosial dan permainan videonya.</p>
+                </div>
+                <div class="card">
+                    <div class="input-group">
+                        <label>Punca (Mengapa Aina berbuat demikian?)</label>
+                        <textarea id="ans-punca" rows="2" placeholder="Tuliskan punca di sini..."></textarea>
+                    </div>
+                    <div class="text-center mb-1">⬇️</div>
+                    <div class="input-group">
+                        <label>Akibat (Apakah risiko dan kesan buruk yang menanti?)</label>
+                        <textarea id="ans-akibat" rows="2" placeholder="Tuliskan akibat di sini..."></textarea>
+                    </div>
+                    <div class="text-center mb-1">⬇️</div>
+                    <div class="input-group">
+                        <label>Langkah (Apa penyelesaian atau tindakan membetulkan keadaan?)</label>
+                        <textarea id="ans-langkah" rows="2" placeholder="Tuliskan langkah cadangan anda di sini..."></textarea>
+                    </div>
+                    <div class="text-center mt-2">
+                        <button type="button" class="btn btn-primary" onclick="appContent.checkPAL()">Hantar Analisis PAL</button>
+                    </div>
+                </div>
+                <div id="feedback-pal" class="feedback-box hidden text-center"></div>
+            </div>
+        </section>
+
+        <!-- Cabaran 3: PMI -->
+        <section id="cabaran-3" class="spa-section">
+            <div class="container">
+                <h1 class="text-center">Cabaran 3: Menggunakan PMI</h1>
+                <div class="card mb-2 bg-light text-center">
+                    <p><strong>Situasi:</strong> Sewaktu berbasikal, rakan Aina terlanggar batu lalu terjatuh ke dalam lopak air. Aina mahu memuat naik gambar rakannya yang sedang kotor dan menangis itu ke status WhatsApp supaya kawan-kawan lain boleh ketawa.</p>
+                </div>
+                <div class="grid-3">
+                    <div class="card card-green">
+                        <h3 class="text-center">Plus (Kebaikan)</h3>
+                        <textarea id="ans-plus" rows="3" placeholder="Tulis di sini..."></textarea>
+                    </div>
+                    <div class="card card-orange">
+                        <h3 class="text-center">Minus (Keburukan)</h3>
+                        <textarea id="ans-minus" rows="3" placeholder="Tulis di sini..."></textarea>
+                    </div>
+                    <div class="card card-blue">
+                        <h3 class="text-center">Interesting (Menarik/Rasional)</h3>
+                        <textarea id="ans-interesting" rows="3" placeholder="Tulis di sini..."></textarea>
+                    </div>
+                </div>
+                <div class="text-center mt-2">
+                    <button type="button" class="btn btn-primary" onclick="appContent.checkPMI()">Buat Penilaian Akhir</button>
+                </div>
+                <div id="feedback-pmi" class="feedback-box hidden text-center"></div>
+            </div>
+        </section>
+
+        <!-- Cabaran 4: SMB -->
+        <section id="cabaran-4" class="spa-section">
+            <div class="container">
+                <h1 class="text-center">Cabaran 4: Menggunakan SMB</h1>
+                <div class="card mb-2 bg-light text-center">
+                    <p><strong>Situasi:</strong> Aina menerima satu mesej Telegram dari seseorang yang tidak dikenali mengandungi sebuah pautan fail bernama 'GAME_HACK_ROBLOX_PERCUMA.exe'.</p>
+                </div>
+                <div class="card">
+                    <div id="bloom-1">
+                        <p><strong>1. Mengingat:</strong> Apa pesanan dan peraturan asas tentang fail dari pengirim yang tidak dikenali?</p>
+                        <button type="button" class="btn btn-small btn-outline mt-1" onclick="appContent.bloomClimb(1)">Saya Ingat, Seterusnya!</button>
+                    </div>
+                    <div class="hidden mt-2" id="bloom-2">
+                        <p><strong>2. Memahami:</strong> Mengapa tawaran perkara 'PERCUMA' ini sebenarnya satu taktik umpan penipuan (Phishing/Malware)?</p>
+                        <button type="button" class="btn btn-small btn-outline mt-1" onclick="appContent.bloomClimb(2)">Saya Faham, Seterusnya!</button>
+                    </div>
+                    <div class="hidden mt-2" id="bloom-3">
+                        <p><strong>3. Mengaplikasi:</strong> Apakah tindakan drastik yang Aina patut laksanakan ke atas mesej ini secara terus?</p>
+                        <button type="button" class="btn btn-small btn-outline mt-1" onclick="appContent.bloomClimb(3)">Boleh Diaplikasi, Seterusnya!</button>
+                    </div>
+                    <div class="hidden mt-2" id="bloom-4">
+                        <p><strong>4. Menganalisis:</strong> Fikir secara kritikal, bagaimanakah si pengirim boleh mendapat nombor telefon Aina di dalam Telegram?</p>
+                        <button type="button" class="btn btn-small btn-outline mt-1" onclick="appContent.bloomClimb(4)">Selesai Dilisihkan, Seterusnya!</button>
+                    </div>
+                    <div class="hidden mt-2" id="bloom-5">
+                        <p><strong>5. Menilai:</strong> Adakah pautan fail berhujung `.exe` ini patut dikongsikan ke dalam grup rakan sekelas Aina untuk disemak bersama?</p>
+                        <button type="button" class="btn btn-small btn-outline mt-1" onclick="appContent.bloomClimb(5)">Selesai Menilai, Seterusnya!</button>
+                    </div>
+                    <div class="hidden mt-2" id="bloom-6">
+                        <p><strong>6. Mencipta:</strong> Bina dan taipkan satu ayat nasihat amaran pendek yang paling berkesan untuk Aina letakkan di bio statusnya.</p>
+                        <button type="button" class="btn btn-small btn-primary mt-1" onclick="appContent.bloomClimb(6)">Puncak Berjaya Ditawan!</button>
+                    </div>
+                </div>
+                <div id="feedback-smb" class="feedback-box hidden text-center"></div>
+            </div>
+        </section>
+
+        <!-- Uji Minda (Kuiz) -->
+        <section id="uji-minda" class="spa-section">
+            <div class="container">
+                <h1 class="text-center">Uji Minda</h1>
+                <div id="quiz-container" class="card">
+                    <!-- Kuiz dijana secara dinamik -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Refleksi -->
+        <section id="refleksi" class="spa-section">
+            <div class="container">
+                <h1 class="text-center">Refleksi Pembelajaran</h1>
+                <div class="card">
+                    <div class="input-group">
+                        <label>Apakah perkara baharu yang saya pelajari hari ini mengenai Keselamatan Siber?</label>
+                        <textarea rows="3"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Bagaimanakah saya boleh mempraktikkan ilmu ini dalam kehidupan harian saya?</label>
+                        <textarea rows="3"></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label>Apakah alat kemahiran berfikir yang paling saya rasa membantu?</label>
+                        <select class="form-control">
+                            <option>5W1H - Penyiasat</option>
+                            <option>PAL - Penganalisis</option>
+                            <option>PMI - Penilai</option>
+                            <option>SMB - Pendaki Bloom</option>
+                        </select>
+                    </div>
+                    <button type="button" class="btn btn-primary w-100 mt-2" onclick="appNav.navigateTo('sijil'); appProgress.updateProgress(100);">Hantar Refleksi & Jana Sijil</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Sijil Digital -->
+        <section id="sijil" class="spa-section">
+            <div class="container text-center">
+                <h1>Tahniah!</h1>
+                <div id="certificate-card" class="certificate-box mt-2">
+                    <h2>SIJIL PENYERTAAN DIGITAL</h2>
+                    <p>Dianugerahkan secara rasmi kepada</p>
+                    <input type="text" id="cert-name" placeholder="Sila taip nama penuh anda di sini..." class="cert-input text-center">
+                    <h3 class="mt-1">Anugerah: Ejen Keselamatan Siber Bijak</h3>
+                    <p>Atas komitmen dan kejayaan menamatkan semua Cabaran Objek Pembelajaran Digital (OPD) Keselamatan Siber.</p>
+                    <p style="font-weight: bold; margin-top: 1rem;">Tarikh Pengesahan: <span id="cert-date"></span></p>
+                    <div class="badges-display mt-2">
+                        <img src="assets/badges/badge-5w1h.png" alt="Penyiasat" title="Penyiasat Siber" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTUiIGZpbGw9IiMwMDdCRkYiLz48L3N2Zz4='">
+                        <img src="assets/badges/badge-pal.png" alt="Penganalisis" title="Penganalisis Siber" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTUiIGZpbGw9IiMyOEE3NDUiLz48L3N2Zz4='">
+                        <img src="assets/badges/badge-pmi.png" alt="Penilai" title="Penilai Bijak" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTUiIGZpbGw9IiNGRkMxMDciLz48L3N2Zz4='">
+                        <img src="assets/badges/badge-smb.png" alt="Pendaki" title="Pendaki Minda" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PGNpcmNsZSBjeD0iMjAiIGN5PSIyMCIgcj0iMTUiIGZpbGw9IiM2RjQyQzEiLz48L3N2Zz4='">
+                        <img src="assets/badges/badge-master.png" alt="Agen" title="Agen Bijak Siber" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MCIgaGVpZ2h0PSI0MCI+PHBvbHlnb24gcG9pbnRzPSIyMCwxMCAyNywzMCAxMCwxNyAzMCwxNyAxMywzMCIgZmlsbD0iI0ZGQzEwNyIvPjwvc3ZnPg=='">
+                    </div>
+                </div>
+                <div class="mt-3 no-print">
+                    <button type="button" class="btn btn-secondary" onclick="window.print()">🖨 Cetak atau Simpan sebagai PDF</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profil -->
+        <section id="profil" class="spa-section">
+            <div class="container text-center">
+                <h1>Profil Pembangun</h1>
+                <div class="card w-50 mx-auto mt-2">
+                    
+                    <!-- GAMBAR PROFIL -->
+                    <img src="https://cdn.phototourl.com/free/2026-07-04-2cff6a4d-7797-4055-8653-3f78f0ffcc44.jpg" alt="Ammar bin Azman" id="gambar-profil" class="round-img mb-1" onerror="this.src='data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSIxNTAiIGhlaWdodD0iMTUwIj48Y2lyY2xlIGN4PSI3NSIgY3k9Ijc1IiByPSI2MCIgZmlsbD0iI2RkZCIvPjwvc3ZnPg=='">
+                    
+                    <h2 style="margin-bottom: 0;">Ammar bin Azman</h2>
+                    <div style="text-align: left; background-color: #f8f9fa; padding: 1.5rem; border-radius: 8px; margin-top: 1rem; line-height: 1.8;">
+                        <p><strong>Angka Giliran:</strong> 2025152310027</p>
+                        <!-- KAD PENGENALAN -->
+                        <p><strong>No. Kad Pengenalan:</strong> 060808-02-0149</p>
+                        <p><strong>Unit:</strong> BMMB 2</p>
+                        <p><strong>Pensyarah:</strong> Encik Muhaimi bin Suhaili</p>
+                        <p><strong>Institusi:</strong> IPG Kampus Raja Melewar</p>
+                    </div>
+                    <hr class="mt-2 mb-2">
+                    <p style="font-size: 0.95rem; text-align: justify;">Laman web interaktif <strong>BIJAK SIBER</strong> ini dibangunkan sebagai instrumen Objek Pembelajaran Digital (OPD) bagi tugasan kursus Kemahiran Belajar. Objektif utamanya adalah untuk memupuk literasi keselamatan siber dalam kalangan murid secara santai melalui pendedahan kepada empat instrumen alat kemahiran berfikir dalam subjek Bahasa Melayu.</p>
+                </div>
+                
+                <div class="mt-3 flex-center">
+                    <button type="button" class="btn btn-outline" onclick="appNav.navigateTo('penghargaan')">Penghargaan Projek</button>
+                    <button type="button" class="btn btn-outline" onclick="appNav.navigateTo('rujukan')">Sumber Rujukan</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Penghargaan -->
+        <section id="penghargaan" class="spa-section">
+            <div class="container text-center">
+                <h1>Penghargaan</h1>
+                <div class="card mt-2">
+                    <p>Setinggi-tinggi lafaz syukur dan penghargaan ditujukan secara khusus kepada pensyarah pembimbing saya, Encik Muhaimi bin Suhaili, atas sokongan, teguran, dan tunjuk ajar yang jitu sepanjang fasa pembangunan serta pengaturcaraan BIJAK SIBER ini. Terima kasih juga diucapkan kepada ahli keluarga, rakan-rakan dari unit BMMB 2, dan pihak yang terlibat secara langsung mahupun tidak langsung dalam menjayakan penghasilan Objek Pembelajaran Digital yang bermakna ini.</p>
+                </div>
+                <button type="button" class="btn btn-small btn-outline mt-2" onclick="appNav.navigateTo('profil')">⬅ Kembali ke Paparan Profil</button>
+            </div>
+        </section>
+
+        <!-- Rujukan -->
+        <section id="rujukan" class="spa-section">
+            <div class="container text-center">
+                <h1>Rujukan</h1>
+                <div class="card text-left mt-2" style="max-width:800px; margin:auto;">
+                    <ul style="list-style-type: none; padding: 0; line-height: 2;">
+                        <li style="margin-bottom: 1rem;">Kementerian Pendidikan Malaysia. (2020). <em>Dokumen Standard Kurikulum dan Pentaksiran (DSKP) Bahasa Melayu Tahun 5</em>. Bahagian Pembangunan Kurikulum.</li>
+                        <li style="margin-bottom: 1rem;">CyberSecurity Malaysia. (2022). <em>Panduan Asas Keselamatan Siber untuk Kanak-Kanak dan Keluarga</em>. Diterbitkan oleh CyberSecurity Malaysia.</li>
+                        <li style="margin-bottom: 1rem;">De Bono, E. (1995). <em>Serious Creativity: Using the Power of Lateral Thinking to Create New Ideas</em>. HarperBusiness. (Rujukan Alat Berfikir PMI)</li>
+                    </ul>
+                </div>
+                <button type="button" class="btn btn-small btn-outline mt-2" onclick="appNav.navigateTo('profil')">⬅ Kembali ke Paparan Profil</button>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="text-center hidden" id="main-footer">
+        <div class="container">
+            <p>&copy; 2026 BIJAK SIBER. Dibangunkan secara eksklusif oleh Ammar bin Azman.</p>
+        </div>
+    </footer>
+
+    <!-- JAVASCRIPT GABUNGAN -->
+    <script>
+        window.appNav = {
+            initLoadingScreen: () => {
+                let progress = 0;
+                const loader = document.getElementById('loading-progress');
+                const interval = setInterval(() => {
+                    progress += 15;
+                    if(loader) loader.style.width = progress + '%';
+                    if (progress >= 100) {
+                        clearInterval(interval);
+                        setTimeout(() => {
+                            document.getElementById('loading-screen').classList.add('hidden');
+                            document.getElementById('main-nav').classList.remove('hidden');
+                            document.getElementById('app-content').classList.remove('hidden');
+                            document.getElementById('main-footer').classList.remove('hidden');
+                            window.appNav.navigateTo('homepage');
+                        }, 400);
+                    }
+                }, 150); 
+            },
+
+            navigateTo: (targetId) => {
+                const sections = document.querySelectorAll('.spa-section');
+                sections.forEach(sec => sec.classList.remove('active-section'));
+
+                const target = document.getElementById(targetId);
+                if (target) {
+                    target.classList.add('active-section');
+                    window.scrollTo({ top: 0, behavior: 'smooth' });
+                }
+
+                const navLinks = document.querySelectorAll('.nav-links a');
+                navLinks.forEach(link => {
+                    link.classList.remove('active');
+                    if(link.getAttribute('data-target') === targetId || (targetId.includes('modul') && link.getAttribute('data-target') === 'modul-menu')) {
+                        link.classList.add('active');
+                    }
+                });
+            }
+        };
+
+        window.appProgress = {
+            globalPercent: 0,
+            points: 0,
+            badges: { '5w1h': false, 'pal': false, 'pmi': false, 'smb': false, 'master': false },
+
+            updateProgress: (amount) => {
+                window.appProgress.globalPercent += amount;
+                if(window.appProgress.globalPercent > 100) window.appProgress.globalPercent = 100;
+                const progBar = document.getElementById('learning-progress');
+                if(progBar) progBar.style.width = `${window.appProgress.globalPercent}%`;
+            },
+
+            addPoints: (pts) => {
+                window.appProgress.points += pts;
+                const ptsEl = document.getElementById('user-points');
+                if(ptsEl) ptsEl.innerText = `Mata: ${window.appProgress.points}`;
+            },
+
+            completeModule: (modName) => {
+                if (!window.appProgress.badges[modName]) {
+                    window.appProgress.badges[modName] = true;
+                    // Note: No points are awarded for merely reading modules as requested.
+                    window.appProgress.updateProgress(10);
+                    
+                    const badgesImgs = document.querySelectorAll('.badges-display img');
+                    badgesImgs.forEach(img => {
+                        if (img.src.includes(modName)) img.classList.add('unlocked');
+                    });
+
+                    alert(`Syabas! Anda berjaya membaca dan memahami Modul ${modName.toUpperCase()} sepenuhnya.`);
+                    
+                    if(window.appProgress.badges['5w1h'] && window.appProgress.badges['pal'] && window.appProgress.badges['pmi'] && window.appProgress.badges['smb']) {
+                        window.appProgress.badges['master'] = true;
+                        const masterBadge = document.querySelector('.badges-display img[src*="master"]');
+                        if(masterBadge) masterBadge.classList.add('unlocked');
+                    }
+                }
+            }
+        };
+
+        window.appContent = {
+            showFeedback: (elId, isSuccess, msg) => {
+                const fb = document.getElementById(elId);
+                if(!fb) return;
+                fb.classList.remove('hidden', 'feedback-success', 'feedback-error');
+                fb.classList.add(isSuccess ? 'feedback-success' : 'feedback-error');
+                fb.innerHTML = msg;
+            },
+
+            check5W1H: () => {
+                const ids = ['ans-apa', 'ans-siapa', 'ans-dimana', 'ans-bila', 'ans-mengapa', 'ans-bagaimana'];
+                const allFilled = ids.every(id => document.getElementById(id).value.trim() !== '');
+                
+                if(!allFilled) {
+                    window.appContent.showFeedback('feedback-5w1h', false, "⚠️ Misi belum selesai. Sila pastikan anda menulis jawapan untuk KESEMUA persoalan siasatan 5W1H.");
+                } else {
+                    window.appContent.showFeedback('feedback-5w1h', true, "🎉 Hebat, siasatan dihantar! Maklumat penting berjaya dikenal pasti dan Aina terselamat dari ditipu.");
+                    window.appProgress.addPoints(20);
+                }
+            },
+
+            checkPAL: () => {
+                const p = document.getElementById('ans-punca').value.trim();
+                const a = document.getElementById('ans-akibat').value.trim();
+                const l = document.getElementById('ans-langkah').value.trim();
+
+                if(!p || !a || !l) {
+                    window.appContent.showFeedback('feedback-pal', false, "⚠️ Sila isi ruangan Punca, Akibat dan Langkah sepenuhnya terlebih dahulu.");
+                } else {
+                    window.appContent.showFeedback('feedback-pal', true, "🎉 Cemerlang! Analisis berantai PAL kamu membuktikan betapa pentingnya penggunaan pelbagai kata laluan.");
+                    window.appProgress.addPoints(20);
+                }
+            },
+
+            checkPMI: () => {
+                const p = document.getElementById('ans-plus').value.trim();
+                const m = document.getElementById('ans-minus').value.trim();
+                const i = document.getElementById('ans-interesting').value.trim();
+
+                if(!p || !m || !i) {
+                    window.appContent.showFeedback('feedback-pmi', false, "⚠️ Sila berikan pendapat anda untuk ketiga-tiga aspek cermin PMI (Plus, Minus, Interesting).");
+                } else {
+                    window.appContent.showFeedback('feedback-pmi', true, "🎉 Penilaian empati yang sangat matang! Menjaga maruah rakan di internet lebih utama daripada sekadar bergurau.");
+                    window.appProgress.addPoints(20);
+                }
+            },
+
+            bloomClimb: (level) => {
+                const current = document.getElementById(`bloom-${level}`);
+                const next = document.getElementById(`bloom-${level + 1}`);
+                
+                if (next) {
+                    next.classList.remove('hidden');
+                    current.querySelector('button').disabled = true;
+                } else {
+                    window.appContent.showFeedback('feedback-smb', true, "🎉 Tahniah Ejen Aina! Anda berjaya mendaki secara berperingkat semua 6 Aras Taksonomi Bloom dengan cemerlang.");
+                    window.appProgress.addPoints(20);
+                }
+            }
+        };
+
+        window.appQuiz = {
+            questions: [
+                { q: "Apakah tujuan utama keselamatan siber diamalkan?", opts: ["Melambatkan pergerakan komputer", "Melindungi data dan privasi peribadi", "Mengisi masa lapang"], ans: 1 },
+                { q: "Elemen manakah BUKAN sebahagian daripada persoalan asas 5W1H?", opts: ["Siapa pengirimnya?", "Bagaimana saya bertindak?", "Berapa banyak hadiah?"], ans: 2 },
+                { q: "Dalam teknik penganalisaan rantaian PAL, 'L' bermaksud?", opts: ["Langkah merawat masalah", "Lupa segala kata laluan", "Lari meninggalkan peranti"], ans: 0 },
+                { q: "Kemahiran penapis PMI digunakan untuk:", opts: ["Menimbang Kebaikan (Plus) dan Keburukan (Minus)", "Menghafal beratus jenis kata laluan", "Mengubah sistem rahsia komputer"], ans: 0 },
+                { q: "Aras tertinggi dalam kerangka berfikir Taksonomi Bloom (SMB) ialah?", opts: ["Mengingat kembali peraturan", "Mencipta penyelesaian atau amaran", "Menilai secara kritis"], ans: 1 },
+                { q: "Jika terima pautan rawak yang menjanjikan hadiah wang, apakah tindakan 5W1H terpenting?", opts: ["Tekan link dengan pantas", "Siasat: 'Mengapa saya tiba-tiba dipilih?'", "Terus kongsi di WhatsApp Group"], ans: 1 },
+                { q: "Apakah contoh Akibat (dalam konsep PAL) jika anda berkongsi lokasi rumah di media sosial awam?", opts: ["Orang jahat tahu tempat tinggal anda", "Internet rumah menjadi laju", "Memenangi cabutan bertuah misteri"], ans: 0 },
+                { q: "Memuat naik video untuk memalukan rakan sekelas (meskipun dengan niat melawak) dikelaskan sebagai?", opts: ["Langkah Keselamatan Siber", "Serangan Buli Siber", "Pertandingan Digital"], ans: 1 },
+                { q: "Ciptaan kata laluan yang disifatkan sangat kuat (strong password) wajib mengandungi:", opts: ["Hanya nama sendiri dan tarikh lahir", "Turutan nombor seperti 123456", "Gabungan huruf besar, huruf kecil, nombor, dan simbol khas"], ans: 2 },
+                { q: "Siapakah sumber terpenting yang patut dirujuk jika peranti atau identiti siber anda mula diugut penggodam?", opts: ["Sistem penggera kecemasan sekolah", "Ibu bapa, penjaga sah, atau guru terdekat", "Membalas ugutan tersebut sendirian"], ans: 1 }
+            ],
+            userAnswers: [],
+            
+            renderQuiz: () => {
+                const container = document.getElementById('quiz-container');
+                if(!container) return;
+                let html = '';
+                
+                window.appQuiz.questions.forEach((item, index) => {
+                    html += `<div class="quiz-question mb-2" id="q-${index}">
+                                <p class="mb-1"><strong>Soalan ${index + 1}:</strong> ${item.q}</p>`;
+                    item.opts.forEach((opt, oIndex) => {
+                        html += `<button type="button" class="quiz-option-btn" onclick="window.appQuiz.selectAnswer(${index}, ${oIndex}, this)">${opt}</button>`;
+                    });
+                    html += `</div><hr class="mb-2 mt-2">`;
+                });
+
+                html += `<button type="button" id="btn-submit-quiz" class="btn btn-primary btn-large w-100" onclick="window.appQuiz.submitQuiz()">Kunci Jawapan Saya</button>`;
+                html += `<div id="quiz-result" class="text-center mt-2 hidden"></div>`;
+                container.innerHTML = html;
+            },
+
+            selectAnswer: (qIndex, oIndex, btnEl) => {
+                window.appQuiz.userAnswers[qIndex] = oIndex;
+                const buttons = document.querySelectorAll(`#q-${qIndex} .quiz-option-btn`);
+                buttons.forEach(b => b.classList.remove('selected'));
+                btnEl.classList.add('selected');
+            },
+
+            submitQuiz: () => {
+                if(window.appQuiz.userAnswers.length < window.appQuiz.questions.length || window.appQuiz.userAnswers.includes(undefined)) {
+                    alert("⚠️ Tunggu dulu ejen! Anda harus klik dan pilih jawapan untuk KESEMUA 10 soalan uji minda sebelum menghantar.");
+                    return;
+                }
+
+                let score = 0;
+                window.appQuiz.userAnswers.forEach((ans, index) => {
+                    if(ans === window.appQuiz.questions[index].ans) score++;
+                });
+
+                const resultDiv = document.getElementById('quiz-result');
+                resultDiv.classList.remove('hidden');
+                
+                if (score >= 8) {
+                    resultDiv.innerHTML = `<h2 style="color: #28A745;">🎉 ${score}/10 - Tahniah, markah cemerlang! Ejen sangat bijak tentang keselamatan siber!</h2>`;
+                } else {
+                    resultDiv.innerHTML = `<h2 style="color: #dc3545;">⚠️ ${score}/10 - Markah kurang memuaskan, cuba ingat kembali pelajaran tadi.</h2>
+                    <button type="button" class="btn btn-secondary mt-1" onclick="window.appQuiz.resetQuiz()">Set Semula & Jawab Sekali Lagi</button>`;
+                }
+                
+                window.appProgress.addPoints(score * 10);
+                window.appProgress.updateProgress(20);
+                document.getElementById('btn-submit-quiz').disabled = true;
+            },
+
+            resetQuiz: () => {
+                window.appQuiz.userAnswers = [];
+                window.appQuiz.renderQuiz();
+            }
+        };
+
+        document.addEventListener("DOMContentLoaded", () => {
+            const dateEl = document.getElementById('cert-date');
+            if(dateEl) dateEl.innerText = new Date().toLocaleDateString('ms-MY');
+
+            const links = document.querySelectorAll('[data-target]');
+            links.forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    window.appNav.navigateTo(link.getAttribute('data-target'));
+                });
+            });
+
+            window.appQuiz.renderQuiz();
+            window.appNav.initLoadingScreen();
+        });
+    </script>
+</body>
+</html>
